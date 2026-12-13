@@ -17,12 +17,12 @@ cask "kolon" do
 
   app "Kolon.app"
 
-  postflight do
+  postflight_steps do
     # Register the Quick Look extension without requiring a manual first launch
-    lsregister = "/System/Library/Frameworks/CoreServices.framework/Versions/Current" \
-                 "/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister"
-    system_command lsregister, args: ["-f", "-R", "-trusted", "#{appdir}/Kolon.app"]
-    system_command "/usr/bin/qlmanage", args: ["-r"]
+    run "/System/Library/Frameworks/CoreServices.framework/Versions/Current" \
+        "/Frameworks/LaunchServices.framework/Versions/Current/Support/lsregister",
+        args: ["-f", "-R", "-trusted", "{{appdir}}/Kolon.app"]
+    run "/usr/bin/qlmanage", args: ["-r"]
   end
 
   zap trash: [
